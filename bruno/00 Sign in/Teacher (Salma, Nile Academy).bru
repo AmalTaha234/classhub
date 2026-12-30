@@ -1,0 +1,34 @@
+meta {
+  name: Teacher (Salma, Nile Academy)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{supabaseUrl}}/auth/v1/token?grant_type=password
+  body: json
+  auth: none
+}
+
+headers {
+  apikey: {{anonKey}}
+}
+
+body:json {
+  {
+    "email": "salma@classhub.test",
+    "password": "{{demoPassword}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("salmaToken", res.body.access_token);
+}
+
+docs {
+  Signs in salma@classhub.test with Supabase Auth and saves the access token as {{salmaToken}}.
+}

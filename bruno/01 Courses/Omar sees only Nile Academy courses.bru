@@ -1,0 +1,29 @@
+meta {
+  name: Omar sees only Nile Academy courses
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/courses
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{omarToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.courses.length: eq 1
+  res.body.courses[0].centres.name: eq Nile Academy
+}
+
+script:post-response {
+  bru.setVar("nilePythonId", res.body.courses[0].id);
+}
+
+docs {
+  Omar is enrolled in one course, Python Basics at Nile Academy. Delta Learning's course with the same title must not appear.
+}

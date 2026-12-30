@@ -1,0 +1,23 @@
+meta {
+  name: Without sign-in is 401
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/tutor
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "courseId": "{{nilePythonId}}",
+    "question": "What is a loop?"
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body.error.code: eq unauthorized
+}

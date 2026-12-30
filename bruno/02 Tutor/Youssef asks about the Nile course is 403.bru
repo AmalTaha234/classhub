@@ -1,0 +1,31 @@
+meta {
+  name: Youssef asks about the Nile course is 403
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/tutor
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{youssefToken}}
+}
+
+body:json {
+  {
+    "courseId": "{{nilePythonId}}",
+    "question": "What does range(1, 11) give?"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq forbidden
+}
+
+docs {
+  Youssef belongs to Delta Learning. The route refuses, and match_lesson_chunks would refuse in the database too.
+}

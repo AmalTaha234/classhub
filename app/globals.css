@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+ * ClassHub design tokens. Calm and readable: lessons are long text.
+ * Teal is the accent for the one main action on a screen.
+ */
+@theme {
+  --color-ink: #10212b;
+  --color-paper: #f7f9f8;
+  --color-white: #ffffff;
+  --color-teal: #0f766e;
+  --color-teal-hover: #0b5d57;
+  --color-teal-soft: #e6f4f2;
+  --color-teal-deep: #134e4a;
+  --color-mint: #ccede8;
+  --color-line: #dfe6e4;
+  --color-slate: #4b5b63;
+  --color-amber: #9a5b00;
+  --color-amber-soft: #fff4e0;
+  --color-rose: #b42318;
+  --color-rose-soft: #fdecea;
+
+  --font-sans: var(--font-inter), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(16 33 43 / 0.04), 0 4px 16px -6px rgb(16 33 43 / 0.08);
+  --radius-card: 16px;
+}
+
+@layer base {
+  html[lang="ar"] body {
+    font-family: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .card-link {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms;
+  }
+  .card-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-teal);
+    box-shadow: 0 2px 4px rgb(16 33 43 / 0.05), 0 12px 28px -10px rgb(15 118 110 / 0.35);
+  }
+  /* A teal band with a soft dotted pattern: course covers and page banners. */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-deep) 100%);
+    color: var(--color-white);
+  }
+  .banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgb(255 255 255 / 0.14) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(to left, black, transparent 75%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 150ms;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+  }
+  .btn-primary {
+    background: var(--color-teal);
+    color: var(--color-white);
+    box-shadow: 0 1px 2px rgb(15 118 110 / 0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-teal-hover);
+  }
+  .btn-outline {
+    border: 1px solid var(--color-line);
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  .btn-ghost {
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-teal-soft);
+  }
+  .field:focus {
+    border-color: var(--color-teal);
+    outline: 3px solid var(--color-teal-soft);
+    outline-offset: 0;
+  }
+  .field {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #b8c4c1;
+    border-radius: 12px;
+    background: var(--color-white);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .pill {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .prose-lesson p {
+    margin-bottom: 1.1rem;
+    line-height: 1.8;
+    font-size: 1.08rem;
+  }
+  .prose-lesson p:first-child {
+    font-size: 1.18rem;
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  .prose-lesson p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link,
+  .card-link:hover {
+    transition: none;
+    transform: none;
+  }
+}

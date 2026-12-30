@@ -1,0 +1,34 @@
+meta {
+  name: Omar reads only his own centre through the API
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{supabaseUrl}}/rest/v1/courses?select=title,centres(name)
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{omarToken}}
+}
+
+headers {
+  apikey: {{anonKey}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("every course is Nile Academy's", function () {
+    expect(res.body.length).to.be.greaterThan(0);
+    expect(res.body.every((c) => c.centres.name === "Nile Academy")).to.equal(true);
+  });
+}
+
+docs {
+  Threat T1. Row Level Security answers the database API the same way it answers the pages.
+}

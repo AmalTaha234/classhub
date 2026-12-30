@@ -1,0 +1,103 @@
+# ClassHub release pipeline (docs/operations/release.md). Runs when a version tag is pushed:
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+#   verify     the same checks as CI, on the tagged code
+#   migrate    the production database, after a person approves (environment "production")
+#   deploy     build and deploy to Vercel production, then the smoke test
+#   publish    a GitHub release with this version's notes from CHANGELOG.md
+#
+# Preview deployments (staging) come from Vercel's Git integration on every pull request;
+# vercel.json turns off automatic deploys of main, so production changes only here.
+#
+# Secrets of the "production" environment (GitHub > Settings > Environments > production,
+# with yourself as a required reviewer):
+#   PROD_DATABASE_URL   the production Supabase project, Session pooler
+#   VERCEL_TOKEN        Vercel > Account Settings > Tokens
+#   VERCEL_ORG_ID, VERCEL_PROJECT_ID   from .vercel/project.json after `npx vercel link`
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run i18n:check
+      - run: npm test
+      - run: npm run check:secrets
+      - run: npm audit --omit=dev --audit-level=high
+      - name: The tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+
+  migrate:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.PROD_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Migrate the production database (never db:seed or db:reset)
+        run: npm run db:migrate
+
+  deploy:
+    needs: migrate
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Get Vercel's production settings
+        run: npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Release check on the production settings
+        run: APP_ENV=production npm run check:release
+      - name: Build
+        run: npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+      - name: Deploy
+        id: deploy
+        run: echo "url=$(npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN")" >> "$GITHUB_OUTPUT"
+      - name: Smoke test
+        run: npm run smoke -- "${{ steps.deploy.outputs.url }}"
+
+  publish:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Release notes from CHANGELOG.md
+        run: awk -v v="${GITHUB_REF_NAME#v}" '/^## /{p=($2==v)} p' CHANGELOG.md > notes.md
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "ClassHub $GITHUB_REF_NAME" --notes-file notes.md

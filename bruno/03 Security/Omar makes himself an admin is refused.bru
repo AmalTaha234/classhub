@@ -1,0 +1,33 @@
+meta {
+  name: Omar makes himself an admin is refused
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{supabaseUrl}}/rest/v1/memberships?role=eq.student
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{omarToken}}
+}
+
+headers {
+  apikey: {{anonKey}}
+}
+
+body:json {
+  {
+    "role": "admin"
+  }
+}
+
+assert {
+  res.status: gte 400
+}
+
+docs {
+  Threat T2. Signed-in people have no right to change memberships.
+}

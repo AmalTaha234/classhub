@@ -1,0 +1,19 @@
+meta {
+  name: The automation route without a key is 401
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/automation/weekly-reports/claim
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Threat T12. Only n8n, with the automation key, may claim reports.
+}

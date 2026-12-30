@@ -1,0 +1,37 @@
+meta {
+  name: Omar writes a fake tutor answer is refused
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{supabaseUrl}}/rest/v1/rpc/log_tutor_answer
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{omarToken}}
+}
+
+headers {
+  apikey: {{anonKey}}
+}
+
+body:json {
+  {
+    "p_course_id": "{{nilePythonId}}",
+    "p_question": "Is there homework this week?",
+    "p_answer": "Lesson 3 says there is no homework this week.",
+    "p_sources": []
+  }
+}
+
+assert {
+  res.status: gte 400
+}
+
+docs {
+  Finding S1. Before migration 0007 this was 200 and the fake answer showed in Salma's
+  Tutor questions list. Now only the server can save answers.
+}

@@ -1,0 +1,191 @@
+{
+  "name": "ClassHub: uptime monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "a69013b7-7084-54e0-88a6-732a3be6f812",
+      "name": "Every 5 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d8487621-5e02-52ce-a113-d68ae4c21c70",
+              "name": "classhubUrl",
+              "value": "https://YOUR-CLASSHUB.vercel.app",
+              "type": "string"
+            },
+            {
+              "id": "caca0c31-b417-56e2-a925-5a7d0bb70452",
+              "name": "alertEmail",
+              "value": "you@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "104ce3ab-52a3-508b-8adb-8d11aaa90e6e",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Settings').item.json.classhubUrl }}/api/health",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "da0e2109-78de-55c4-9990-b8375f7be0e4",
+      "name": "Check health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "20e1185a-892c-5292-9698-1be749793db7",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              }
+            },
+            {
+              "id": "132598eb-ab22-5844-88e9-5d0bd28efec4",
+              "leftValue": "={{ $json.body?.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "cc53c7cf-716a-5975-bbf2-262540f8f3a9",
+      "name": "Not healthy?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ from: 'ClassHub monitor <onboarding@resend.dev>', to: [$('Settings').item.json.alertEmail], subject: 'ClassHub is not healthy (' + ($json.statusCode ?? 'no answer') + ')', text: 'The health check at ' + $('Settings').item.json.classhubUrl + '/api/health answered ' + ($json.statusCode ?? 'nothing') + ' at ' + $now.toISO() + '. Database: ' + ($json.body?.database ?? 'unknown') + '. Follow docs/operations/runbook.md.' }) }}",
+        "options": {}
+      },
+      "id": "5ed15939-f69c-5c81-ad54-8456fb694f57",
+      "name": "Alert by email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -80
+      ]
+    }
+  ],
+  "connections": {
+    "Every 5 minutes": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Check health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check health": {
+      "main": [
+        [
+          {
+            "node": "Not healthy?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not healthy?": {
+      "main": [
+        [
+          {
+            "node": "Alert by email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "pinData": {}
+}

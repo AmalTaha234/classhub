@@ -1,0 +1,12 @@
+docs {
+  # ClassHub API
+
+  1. Start the app: `npm run dev`.
+  2. In the **local** environment set `supabaseUrl` and the secret `anonKey`
+     (the public anon key from Supabase > Project Settings > API).
+  3. Run the folder **00 Sign in** first. It saves a token for each demo account.
+  4. Run the other folders in order. Each request has assertions.
+
+  Every error uses the same shape: `{ "error": { "code", "message" } }`.
+  Reset demo data any time with `npm run db:reset`.
+}

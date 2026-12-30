@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "default": "ClassHub",
+    "description": "ClassHub: courses, lessons and assignments for learning centres."
+  },
+  "header": {
+    "skip": "Skip to content",
+    "nav": "Account",
+    "language": "العربية",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "home": {
+    "heroTitle": "Learning, organised.",
+    "heroBody": "ClassHub brings a learning centre's courses, lessons and assignments together in one place for teachers, students and parents.",
+    "heroAction": "Sign in",
+    "myCourses": "My courses",
+    "noCourses": "No courses yet",
+    "noCoursesBody": "When your centre adds you to a course, it shows here.",
+    "courseMeta": "{teacher} · {count, plural, one {# lesson} other {# lessons}} · {centre}",
+    "role": {
+      "teacher": "You teach",
+      "student": "Enrolled",
+      "admin": "Centre admin"
+    },
+    "hello": "Hello, {name}",
+    "featureLessons": "Lessons",
+    "featureLessonsBody": "Read each lesson at your own pace, in English or Arabic.",
+    "featureAssignments": "Assignments",
+    "featureAssignmentsBody": "Hand in your work and see your grade and feedback.",
+    "featureTutor": "AI tutor",
+    "featureTutorBody": "Ask about a lesson and get an answer that names where it came from."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "intro": "Use the account your learning centre gave you.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "signingIn": "Signing in…",
+    "failed": "That email and password don’t match an account.",
+    "demoTitle": "Demo accounts",
+    "demoIntro": "Fictional people, for trying each role.",
+    "sideTitle": "Your centre, in one place",
+    "sideBody": "Lessons, assignments and an AI tutor for teachers, students and parents."
+  },
+  "course": {
+    "back": "My courses",
+    "meta": "Teacher: {teacher} · {centre}",
+    "lessons": "Lessons",
+    "addLesson": "Add a lesson",
+    "noLessons": "No lessons yet",
+    "assignments": "Assignments",
+    "noAssignments": "No assignments yet",
+    "due": "Due {date}",
+    "lessonCount": "{count, plural, one {# lesson} other {# lessons}}",
+    "assignmentCount": "{count, plural, one {# assignment} other {# assignments}}"
+  },
+  "status": {
+    "graded": "Graded",
+    "submitted": "Handed in",
+    "late": "Handed in late",
+    "missed": "Missed",
+    "due-soon": "Due soon",
+    "upcoming": "Upcoming"
+  },
+  "lesson": {
+    "number": "Lesson {n}",
+    "edit": "Edit lesson",
+    "nav": "Lessons",
+    "tutorLater": "Lesson saved. The tutor will use this version after the next update.",
+    "of": "Lesson {n} of {total}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "lessonForm": {
+    "newTitle": "New lesson",
+    "editTitle": "Edit lesson",
+    "title": "Title",
+    "body": "Lesson text",
+    "bodyHint": "Leave a blank line between paragraphs.",
+    "save": "Save lesson",
+    "saving": "Saving…",
+    "error": {
+      "invalid": "Add a title of at least 3 characters and lesson text of at least 20.",
+      "forbidden": "Only this course’s teacher can change its lessons.",
+      "server": "The lesson could not be saved. Please try again."
+    }
+  },
+  "assignment": {
+    "due": "Due {date}",
+    "yourWork": "Your work",
+    "handIn": "Hand in",
+    "sending": "Handing in…",
+    "handedIn": "Handed in. Your teacher can see it now.",
+    "grade": "Grade: {grade}/100",
+    "submissions": "Submissions ({count})",
+    "noSubmissions": "No submissions yet",
+    "error": {
+      "invalid": "Write your answer before handing in.",
+      "already": "You have already handed this in.",
+      "forbidden": "You can only hand in work for your own courses.",
+      "server": "It could not be handed in. Please try again."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist, or your account cannot open it.",
+    "home": "Back to my courses"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "The page could not load. Please try again.",
+    "retry": "Try again"
+  },
+  "tutor": {
+    "title": "Ask the tutor",
+    "intro": "The tutor answers from this course's lessons and names the lesson it used. It explains ideas; it won't do your assignments.",
+    "label": "Your question",
+    "placeholder": "For example: what does range(1, 11) give?",
+    "ask": "Ask",
+    "thinking": "Thinking…",
+    "remaining": "{remaining} of {limit} questions left today",
+    "sources": "From:",
+    "lesson": "Lesson {n}: {title}",
+    "note": "Answers come from AI and can be wrong. Check the lesson, and ask your teacher if you are unsure.",
+    "error": {
+      "short": "Write a question of at least 3 characters.",
+      "not_configured": "The tutor is not set up yet.",
+      "not_your_course": "You can only ask about your own courses.",
+      "daily_limit": "You have used today's questions. Try again tomorrow.",
+      "not_indexed": "This course's lessons are not ready for the tutor yet.",
+      "ai_failed": "The tutor could not answer just now. Please try again."
+    }
+  },
+  "tutorQuestions": {
+    "title": "Tutor questions",
+    "intro": "The latest questions your students asked the tutor in this course.",
+    "empty": "No tutor questions yet",
+    "cited": "Lessons cited: {lessons}"
+  }
+}

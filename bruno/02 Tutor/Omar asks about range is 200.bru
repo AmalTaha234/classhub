@@ -1,0 +1,34 @@
+meta {
+  name: Omar asks about range is 200
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/tutor
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{omarToken}}
+}
+
+body:json {
+  {
+    "courseId": "{{nilePythonId}}",
+    "question": "What does range(1, 11) give?",
+    "locale": "en"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.answer: isString
+  res.body.sources.length: gte 1
+  res.body.remaining: isNumber
+}
+
+docs {
+  Uses one of Omar's tutor questions for today. Needs GEMINI_API_KEY and npm run tutor:index.
+}

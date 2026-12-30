@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "classhub": {
+      "command": "npx",
+      "args": ["tsx", "mcp/classhub-server.ts"]
+    }
+  }
+}

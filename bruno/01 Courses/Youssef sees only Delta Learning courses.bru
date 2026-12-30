@@ -1,0 +1,21 @@
+meta {
+  name: Youssef sees only Delta Learning courses
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/courses
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{youssefToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.courses.length: eq 1
+  res.body.courses[0].centres.name: eq Delta Learning
+}
